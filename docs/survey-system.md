@@ -17,7 +17,8 @@ End-to-end survey flow, session management, and answer data structures.
 - Questions loaded from YAML files, organized by sections
 - Answers collected as: `{ "question-id": choiceIndex, "question-id-others": "text" }`
 - Each section submitted via `submitAnswers` action
-- Server validates session, saves to Firestore with userId as document ID (prevents duplicates)
+- Server validates session, saves to Firestore collection `results-{SURVEY_YEAR}` with userId as document ID (prevents duplicates)
+- New edition: bump `SURVEY_YEAR` (`src/lib/firebase/database.ts`) and `STORAGE_VERSION` (`src/components/survey/survey-context.tsx`)
 
 ### 3. Data Export (GitHub Actions daily at 12:00 AM UTC)
 
