@@ -30,8 +30,9 @@ questions:
       - Founder / running my own company
       - Not working right now (student, looking for work, other)
 
+  # salary question below is gated on CDI (index 0), keep choice order
   - label: What type of contract do you have?
-    required: false
+    required: true
     showIf:
       question: work-q-1
       in: [0, 1]
@@ -79,11 +80,12 @@ questions:
       - More than 1 year
       - I haven't graduated yet
 
-  - label: "Your NET monthly salary in MAD (or MAD equivalent if paid in another currency) is:"
+  # CDI only: CDD/freelance/no-contract pay would bias the salary data
+  - label: "If you are on a CDI, your NET monthly salary in MAD (or MAD equivalent if paid in another currency) is:"
     required: false
     showIf:
-      question: work-q-1
-      in: [0, 1]
+      question: work-q-2
+      equals: 0
     choices:
       - < 4 000
       - 4 000 - 6 000
@@ -163,20 +165,6 @@ questions:
       - Company between 11 and 30 employees
       - Company between 31 and 100 employees
       - Company above 100 employees
-      - Other
-
-  - label: What type of company do you currently work for?
-    required: false
-    showIf:
-      question: work-q-1
-      in: [0, 1, 2]
-    choices:
-      - IT services / consulting (ESN, SSII)
-      - Offshore / nearshore delivery center
-      - Startup
-      - Software product / SaaS company
-      - Bank, insurance or large corporate
-      - Public sector / government
       - Other
 
   - label: What agile software development methodology do you use in your team, if any?
