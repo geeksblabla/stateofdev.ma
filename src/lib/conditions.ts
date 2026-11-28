@@ -256,7 +256,8 @@ export function hasPrevVisibleQuestion(
 /**
  * Nulls answers of questions that are no longer visible, so a changed routing answer
  * doesn't keep dependent answers alive. Null (not delete) so the merge-save overwrites
- * values already stored. Single pass works because showIf only points at earlier questions.
+ * values already stored. Single pass works because showIf only points at earlier questions
+ * (enforced by survey-validator.ts "Check 7").
  */
 export function clearHiddenAnswers(
   sections: Array<{ label: string; showIf?: ShowIfCondition; questions: QuestionList }>,
