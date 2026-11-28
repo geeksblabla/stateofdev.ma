@@ -4,7 +4,9 @@ import { getActiveApp } from "./server";
 
 const db = () => getFirestore(getActiveApp());
 
-const getResults = () => db().collection("results");
+// One collection per edition: anonymous uids persist across years, and question ids change meaning between editions
+const SURVEY_YEAR = 2026;
+const getResults = () => db().collection(`results-${SURVEY_YEAR}`);
 
 interface Answers {
   [key: string]: number | string | number[] | null;

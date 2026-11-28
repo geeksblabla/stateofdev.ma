@@ -2,6 +2,7 @@ import type { Answers, QuestionList, SectionList } from "./conditions";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
 
+  clearHiddenAnswers,
   evaluateCondition,
   getFirstVisibleQuestionIndex,
   getLastVisibleQuestionIndex,
@@ -441,5 +442,37 @@ describe("hasPrevVisibleQuestion", () => {
     ];
     const answers: Answers = { "profile-q-0": 0 };
     expect(hasPrevVisibleQuestion(questions, 1, answers)).toBe(false);
+  });
+});
+
+describe("clearHiddenAnswers", () => {
+  // setup -> contract (setup 0) -> salary (contract 0)
+  const sections = [{
+    label: "work",
+    questions: [
+      {},
+      { showIf: { question: "work-q-0", equals: 0 } },
+      { showIf: { question: "work-q-1", equals: 0 } }
+    ]
+  }];
+
+  it("cascades: changing the routing answer nulls dependent answers and their others text", () => {
+    const answers: Answers = { "work-q-0": 1, "work-q-1": 0, "work-q-2": 3, "work-q-2-others": "x" };
+    expect(clearHiddenAnswers(sections, answers)).toEqual({
+      "work-q-0": 1,
+      "work-q-1": null,
+      "work-q-2": null,
+      "work-q-2-others": ""
+    });
+  });
+
+  it("keeps answers of visible questions", () => {
+    const answers: Answers = { "work-q-0": 0, "work-q-1": 0, "work-q-2": 3 };
+    expect(clearHiddenAnswers(sections, answers)).toEqual(answers);
+  });
+
+  it("nulls answers of a hidden section", () => {
+    const hidden = [{ label: "ai", showIf: { question: "work-q-0", equals: 0 }, questions: [{}] }];
+    expect(clearHiddenAnswers(hidden, { "work-q-0": 1, "ai-q-0": 2 })).toEqual({ "work-q-0": 1, "ai-q-0": null });
   });
 });

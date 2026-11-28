@@ -7,7 +7,8 @@ import { createSurveyInspector } from "./survey-inspector";
 import { surveyMachine } from "./survey-machine";
 
 const STORAGE_KEY = "survey-state";
-const STORAGE_VERSION = 1;
+// Bump each edition: question ids are reused with new meanings, so stale progress must be dropped
+const STORAGE_VERSION = 2026;
 
 interface PersistedState {
   version: number;
