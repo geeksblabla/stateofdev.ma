@@ -252,3 +252,27 @@ export function hasPrevVisibleQuestion(
 ): boolean {
   return getPrevVisibleQuestionIndex(questions, fromIdx, answers) != null;
 }
+
+/**
+ * Nulls answers of questions that are no longer visible, so a changed routing answer
+ * doesn't keep dependent answers alive. Null (not delete) so the merge-save overwrites
+ * values already stored. Single pass works because showIf only points at earlier questions.
+ */
+export function clearHiddenAnswers(
+  sections: Array<{ label: string; showIf?: ShowIfCondition; questions: QuestionList }>,
+  answers: Answers
+): Answers {
+  const result = { ...answers };
+  for (const section of sections) {
+    const sectionVisible = evaluateCondition(section.showIf, result);
+    section.questions.forEach((question, i) => {
+      const id = `${section.label}-q-${i}`;
+      if (result[id] == null || (sectionVisible && evaluateCondition(question.showIf, result)))
+        return;
+      result[id] = null;
+      if (`${id}-others` in result)
+        result[`${id}-others`] = "";
+    });
+  }
+  return result;
+}

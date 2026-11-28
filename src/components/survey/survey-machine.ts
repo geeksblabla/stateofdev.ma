@@ -1,6 +1,7 @@
 import type { SurveyQuestionsYamlFile } from "@/lib/validators/survey-schema";
 import { assign, fromPromise, setup } from "xstate";
 import {
+  clearHiddenAnswers,
   getFirstVisibleQuestionIndex,
   getLastVisibleQuestionIndex,
   getNextVisibleQuestionIndex,
@@ -154,10 +155,10 @@ export const surveyMachine = setup({
       answers: ({ context, event }) => {
         if (event.type !== "ANSWER_CHANGE")
           return context.answers;
-        return {
+        return clearHiddenAnswers(context.sections, {
           ...context.answers,
           [event.questionId]: event.value
-        };
+        });
       }
     }),
     incrementQuestion: assign({
